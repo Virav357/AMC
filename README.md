@@ -9,11 +9,21 @@ selects a demodulator, and measures recovered-link performance.
 
 - BPSK, QPSK, 8-PSK, and 16-QAM modulation and demodulation.
 - Block-Rayleigh fading, AWGN, phase offset, and frequency offset.
-- Pilot-assisted simulated correction and channel equalization.
+- Simulator-aided channel and carrier correction.
 - Penalized constellation-distance modulation estimation.
 - Adaptive demodulation with BER, SER, decision accuracy, packet success,
   and effective throughput.
 - Fixed-QPSK comparison under the same experiment settings.
+
+## Receiver assumptions
+
+The Phase-II link experiment is an idealized simulation. The transmitter
+simulation exposes the exact fading coefficient and carrier offsets to the
+receiver, which uses those values for correction. It does not transmit or
+estimate pilots. The reported link metrics therefore measure adaptive
+demodulation with perfect synchronization/channel side information, not a
+practical pilot-based receiver. Pilot-based estimation and SDR validation
+remain future work.
 
 Run the communication experiment with:
 
@@ -38,3 +48,7 @@ pip install -r requirements.txt
 The report package contains `MainFile.tex`, the SVNIT style dependency,
 `MainFile.pdf`, all individual result figures, the JSON result record, the
 communication module, experiment driver, and tests.
+
+See [Phase 1 results](PHASE2_RESULTS.md), the
+[Phase 2 evaluation](FINAL_PHASE2_REPORT.md), and the
+[project scope](PHASE2_SCOPE.md) for experiment details and limitations.

@@ -41,7 +41,7 @@ The best validation accuracy is **54.02%** and the held-out test accuracy is
 Random bits
    -> BPSK / QPSK / 8-PSK / 16-QAM transmitter
    -> block Rayleigh fading + AWGN + phase/frequency offset
-   -> pilot-assisted synchronization and channel equalization
+   -> simulator-aided synchronization and channel equalization
    -> modulation decision
    -> adaptive demodulator
    -> recovered bits
@@ -55,9 +55,10 @@ Random bits
 2. The complex symbols pass through a block-Rayleigh channel. AWGN is scaled
    from the selected SNR, while random carrier phase and frequency offsets
    model receiver synchronization stress.
-3. The receiver uses the known channel/pilot estimate to equalize and
-   synchronize the frame. This isolates the new adaptive-modulation problem
-   from an unimplemented hardware timing loop.
+3. The receiver uses the exact channel coefficient and carrier offsets
+   retained by the simulator to equalize and synchronize the frame. This
+   isolates the adaptive-modulation experiment but gives the receiver perfect
+   side information; it is not pilot-based estimation.
 4. A phase/scale-invariant constellation-error detector selects the most
    likely modulation. The selected demodulator converts symbols back to bits.
 5. Recovered bits are compared with the transmitted bits. BER, SER, packet
@@ -76,7 +77,7 @@ The Phase 2 parameter table is
 - Modulations: BPSK, QPSK, 8-PSK, 16-QAM
 - Channel: block Rayleigh fading and AWGN
 - Impairments: carrier phase and frequency offset
-- Synchronization: pilot-assisted simulation estimate
+- Synchronization: exact simulator-provided channel and carrier parameters
 
 | SNR | BER | SER | Decision accuracy | Packet success | Throughput |
 |---:|---:|---:|---:|---:|---:|

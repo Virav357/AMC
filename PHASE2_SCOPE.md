@@ -24,9 +24,9 @@ Classification.*
    BPSK, QPSK, 8-PSK, and 16-QAM modulation.
 2. **Channel model:** AWGN, block Rayleigh fading, frequency offset, phase
    offset, and selectable SNR.
-3. **Receiver chain:** pilot-assisted synchronization/channel estimation,
-   equalization, automatic modulation decision, adaptive demodulation, and
-   bit recovery.
+3. **Receiver chain:** synchronization/equalization using simulator-known
+   channel and carrier values, automatic modulation decision, adaptive
+   demodulation, and bit recovery. Pilot-based estimation is future work.
 4. **System metrics:** BER, SER, packet success rate, throughput, spectral
    efficiency, modulation decision accuracy, and computational latency.
 5. **Communication comparison:** fixed-modulation receiver versus the
@@ -52,8 +52,9 @@ uncertain; the evaluation will quantify this failure mode rather than hide it.
 - Results for AWGN and at least one fading/offset condition.
 - Clear limitations: synthetic channel versus future SDR over-the-air testing.
 
-The initial software experiment uses pilot-assisted synchronization so that
-the contribution can be separated into two measurable questions: whether the
-receiver can identify the modulation and whether the adaptive demodulator
-improves communication reliability. A future hardware experiment will replace
-the simulated channel estimate with an SDR synchronization loop.
+The initial software experiment uses exact simulator-known channel and
+carrier values for correction. This separates modulation identification and
+adaptive demodulation from synchronization-estimator performance, but makes
+the results idealized. A future experiment should replace this perfect
+side-information assumption with pilot-based estimation and an SDR
+synchronization loop.

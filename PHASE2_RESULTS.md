@@ -63,7 +63,9 @@ adaptive communication receiver defined in `PHASE2_SCOPE.md`.
 The new Phase 2 experiment is implemented in `scripts/run_phase2_link.py`.
 It generates mixed BPSK, QPSK, 8-PSK, and 16-QAM frames, applies block
 Rayleigh fading, AWGN, carrier phase offset, and frequency offset, then uses
-pilot-assisted synchronization and adaptive demodulation.
+simulator-provided channel and carrier values for correction before adaptive
+demodulation. No pilot symbols or pilot-based estimates are used; see the
+receiver assumptions in `README.md`.
 
 With 200 frames per SNR and seed 42, the adaptive receiver reached:
 
