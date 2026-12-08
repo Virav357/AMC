@@ -8,6 +8,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.patches import FancyBboxPatch
 
 
 def table_figure(rows: list[tuple[str, str]], title: str, output: Path) -> None:
@@ -141,22 +142,41 @@ def main() -> None:
     figure, axis = plt.subplots(figsize=(15, 7.5))
     axis.axis("off")
     boxes = [
-        (0.03, 0.62, "PHASE 2\nTransmitter", "#dbeafe", "Random bits\nBPSK / QPSK /\n8-PSK / 16-QAM"),
-        (0.29, 0.62, "Channel", "#fee2e2", "Rayleigh fading\nAWGN\nPhase/frequency offset"),
-        (0.55, 0.62, "Receiver front-end", "#fef3c7", "Pilot-assisted\nsynchronization\nEqualization"),
-        (0.81, 0.62, "Adaptive decision", "#dcfce7", "AMC decision\nSelect demodulator\nRecover bits"),
+        ("PHASE 2\nTransmitter", "#dbeafe", "Random bits\nBPSK / QPSK /\n8-PSK / 16-QAM"),
+        ("Channel", "#fee2e2", "Rayleigh fading\nAWGN\nPhase/frequency offset"),
+        ("Receiver front-end", "#fef3c7", "Pilot-assisted\nsynchronization\nEqualization"),
+        ("Adaptive decision", "#dcfce7", "AMC decision\nSelect demodulator\nRecover bits"),
     ]
-    for x, y, title, color, body in boxes:
-        axis.text(x, y, title, transform=axis.transAxes, ha="left", va="center",
-                  fontsize=16, weight="bold", bbox=dict(boxstyle="round,pad=0.8",
-                  facecolor=color, edgecolor="#475569", linewidth=1.5))
-        axis.text(x + 0.005, y - 0.17, body, transform=axis.transAxes,
-                  ha="left", va="top", fontsize=13, color="#334155")
-    for x in (0.255, 0.515, 0.775):
-        axis.annotate("", xy=(x + 0.035, 0.71), xytext=(x, 0.71),
-                      xycoords="axes fraction", arrowprops={"arrowstyle": "->", "lw": 2.5, "color": "#64748b"})
-    axis.text(0.5, 0.08, "Measured outputs: BER • SER • packet success • throughput • modulation decision accuracy",
-              transform=axis.transAxes, ha="center", fontsize=17, weight="bold", color="#1e3a8a")
+    box_xs = (0.02, 0.27, 0.52, 0.77)
+    box_y, box_width, box_height = 0.30, 0.21, 0.50
+    for x, (title, color, body) in zip(box_xs, boxes):
+        axis.add_patch(FancyBboxPatch(
+            (x, box_y),
+            box_width,
+            box_height,
+            boxstyle="round,pad=0.012,rounding_size=0.025",
+            transform=axis.transAxes,
+            facecolor=color,
+            edgecolor="#475569",
+            linewidth=1.5,
+        ))
+        axis.text(x + box_width / 2, box_y + box_height - 0.12, title,
+                  transform=axis.transAxes, ha="center", va="center",
+                  fontsize=15, weight="bold")
+        axis.text(x + box_width / 2, box_y + 0.20, body,
+                  transform=axis.transAxes, ha="center", va="center",
+                  fontsize=12.5, color="#334155")
+    arrow_y = box_y + box_height / 2
+    for left, right in zip(box_xs, box_xs[1:]):
+        axis.annotate(
+            "",
+            xy=(right - 0.005, arrow_y),
+            xytext=(left + box_width + 0.005, arrow_y),
+            xycoords="axes fraction",
+            arrowprops={"arrowstyle": "-|>", "lw": 2.5, "color": "#64748b"},
+        )
+    axis.text(0.5, 0.12, "Measured outputs: BER • SER • packet success • throughput • modulation decision accuracy",
+              transform=axis.transAxes, ha="center", fontsize=15, weight="bold", color="#1e3a8a")
     axis.set_title("Adaptive Communication Receiver Mechanism", fontsize=21, weight="bold", pad=24)
     figure.savefig(args.output_dir / "phase2-system-architecture.png", dpi=180, bbox_inches="tight")
     plt.close(figure)

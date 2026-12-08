@@ -20,7 +20,7 @@
 
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.25}
-\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{1}
 \setlist{topsep=4pt,itemsep=3pt,parsep=0pt,partopsep=0pt}
 
 \begin{document}
@@ -135,7 +135,7 @@ SNR & Signal-to-Noise Ratio \\
 
 \chapter{Introduction}
 
-\section{Motivation and Background}
+\section{Motivation, Applications, and Receiver Requirements}
 Modern wireless systems operate in congested and dynamic spectrum
 environments. The transmitter may change its modulation, the channel may
 introduce fading and phase rotation, and several users may share adjacent
@@ -161,7 +161,7 @@ a classification accuracy value alone does not demonstrate that a receiver
 can recover the transmitted information. The communication consequence of a
 wrong modulation decision must be measured after demodulation.
 
-\section{Applications of AMC}
+\subsection{Applications of AMC}
 AMC is relevant to cognitive radio, where a receiver senses a waveform and
 selects a compatible processing chain. It is also useful in spectrum
 surveillance, where several unknown signals must be characterized from short
@@ -176,7 +176,7 @@ conditions, report confidence or uncertainty, and provide a measurable
 benefit to the recovered information. Phase II is designed around this
 system-level requirement.
 
-\section{Receiver Requirements}
+\subsection{Receiver Requirements}
 The receiver developed in this phase is required to perform more than a
 single classification operation. It must accept a stream of complex samples,
 estimate the modulation format, select a compatible demodulator, and report
@@ -193,7 +193,7 @@ accuracy, BER, SER, packet success, and throughput are recorded separately.
 Together they show whether a recognition decision is useful to the physical
 layer.
 
-\section{Problem Definition and Objectives}
+\section{Problem Definition, Objectives, and Contributions}
 \textbf{Problem Statement:} Design and evaluate an adaptive digital
 communication receiver that estimates the transmitted modulation and uses
 that estimate to recover information bits under noise, fading, phase offset,
@@ -212,7 +212,7 @@ The objectives of the project are:
 \item Document the Phase-II implementation and experimental results clearly.
 \end{enumerate}
 
-\section{Contributions}
+\subsection{Contributions}
 The main contribution is a complete transmitter--channel--receiver
 simulation in which modulation recognition controls demodulation. The work
 adds four digital modulation formats, configurable channel impairments,
@@ -220,7 +220,7 @@ frame-level correction, an interpretable estimator, adaptive bit recovery,
 and a fixed-modulation reference. It also introduces communication-level
 evaluation rather than reporting only a class label.
 
-\section{Scope and Limitations}
+\section{Scope and Report Organization}
 The current work is a controlled software simulation. It includes a flat
 block-fading model, AWGN, carrier phase and frequency offsets, and
 pilot-assisted correction. Pulse shaping, matched filtering, timing-loop
@@ -229,31 +229,29 @@ over-the-air SDR measurements are outside the present scope. These
 limitations are stated so that the simulation results are not confused with
 hardware measurements.
 
-\section{Organization of the Report}
+\subsection{Organization of the Report}
 Chapter 2 reviews classical AMC, deep-learning approaches, communication
 receiver design, and the research gap. Chapter 3 presents the mathematical
-background of complex baseband signals, digital modulation, channel
-impairments, synchronization, and evaluation metrics. Chapter 4 describes
-the generated Phase-II data, modulation classes, preprocessing, and
-experimental record. Chapter 5 explains the proposed receiver methodology
-and design. Chapter 6 describes implementation and experimental setup.
-Chapter 7 presents measured results and discussion. Chapter 8 concludes the
-work and identifies future extensions.
+background, generated Phase-II data, and preprocessing. Chapter 4 explains
+the proposed receiver methodology and design. Chapter 5 describes
+implementation and experimental setup. Chapter 6 presents measured results
+and discussion. Chapter 7 concludes the work and identifies future
+extensions.
 
-\section{Chapter Summary}
+\subsection{Chapter Summary}
 Chapter 1 establishes the motivation, project objectives, and distinction
-Chapter 2 places the work in the context of classical AMC, learning-based
-recognition, and adaptive receiver design.
-Chapter 3 develops the signal, channel, synchronization, and metric
-equations. Chapter 4 describes how the communication frames are generated
-and prepared. Chapter 5 gives the proposed receiver in block form.
-Chapter 6 records the software and experiment settings. Chapter 7 presents
-the complete Phase-II SNR sweep and receiver comparison. Chapter 8 discusses
-the contribution, limitations, and next implementation steps.
+between modulation recognition and information recovery. Chapter 2 places
+the work in the context of classical AMC, learning-based recognition, and
+adaptive receiver design. Chapter 3 develops the signal, channel,
+synchronization, metric, and data-preparation foundations. Chapter 4 gives
+the proposed receiver in block form. Chapter 5 records the software and
+experiment settings. Chapter 6 presents the complete Phase-II SNR sweep and
+receiver comparison. Chapter 7 discusses the contribution, limitations, and
+next implementation steps.
 
 \chapter{Literature Review}
 
-\section{Classical AMC Approaches}
+\section{Classical and Likelihood-Based AMC Methods}
 Early AMC systems used statistical moments, higher-order cumulants,
 likelihood functions, and cyclostationary features. Higher-order statistics
 can distinguish modulation families because the distribution of a received
@@ -268,7 +266,7 @@ to observation length and model mismatch. Noise, fading, carrier offset,
 frequency-selective propagation, and nonlinear hardware can alter the
 statistics on which the decision depends.
 
-\section{Likelihood and Feature-Based Methods}
+\subsection{Likelihood and Feature-Based Methods}
 Likelihood-based AMC compares the received sequence with a probability model
 for every candidate modulation. When the channel and noise parameters are
 known, such methods can be statistically efficient. In practical systems,
@@ -282,7 +280,7 @@ performance, but their success depends on choosing features that remain
 discriminative at low SNR. Phase II uses a constellation-based estimator
 because it is transparent and directly connected to demodulator selection.
 
-\section{Deep Learning for AMC}
+\section{Learning-Based and Adaptive Receiver Methods}
 Deep learning changed the AMC workflow by allowing features to be learned
 from raw I/Q sequences. Convolutional neural networks are attractive because
 one-dimensional filters can detect local waveform patterns, short phase
@@ -296,7 +294,7 @@ directly specify the BER after a receiver uses the decision. Conversely, an
 incorrect decision may select an incompatible demodulator and cause a much
 larger information loss than a single classification error suggests.
 
-\section{Adaptive Receiver Design}
+\subsection{Adaptive Receiver Design}
 An adaptive receiver contains a sensing or recognition stage followed by a
 configuration stage. The configuration stage may select a demodulator,
 symbol mapping, coding mode, timing method, or channel-estimation strategy.
@@ -309,7 +307,7 @@ the receiver compares the recovered bits with the transmitted bits. This
 creates a traceable relationship between waveform uncertainty and
 communication reliability.
 
-\section{Over-the-Air Generalization}
+\subsection{Over-the-Air Generalization}
 Synthetic experiments provide repeatability and controlled comparison, but
 they do not include every effect present in an RF front-end. Oscillator phase
 noise, automatic-gain-control transients, antenna response, analog filtering,
@@ -322,7 +320,7 @@ validation stage. The channel model is sufficiently rich to expose
 modulation-decision and bit-recovery failures, while remaining reproducible
 for a project evaluation. Hardware validation is proposed as the next stage.
 
-\section{Benchmark Datasets and Tooling}
+\section{Benchmarks and Representative Studies}
 RadioML 2016.10a is a widely used benchmark for raw-I/Q modulation
 classification. A classification-only benchmark does not provide
 transmitted-bit references, so the Phase-II link is evaluated with generated
@@ -330,7 +328,7 @@ information frames so that BER and packet success can be measured directly.
 Python, NumPy, and Matplotlib provide the numerical and visualization
 environment used by the project.
 
-\section{Summary of Representative Studies}
+\subsection{Summary of Representative Studies}
 \begin{table}[htbp]
 \centering
 \small
@@ -354,14 +352,14 @@ Connects modulation estimation to demodulation and BER.\\
 \end{tabular}
 \end{table}
 
-\section{Research Gap}
+\section{Research Gap, Evaluation, and Design Choices}
 Many AMC studies end after predicting a modulation label, while many link
 simulations assume that the modulation is already known. The engineering gap
 between these two stages is whether the recognition result can configure a
 useful receiver and deliver reliable information. Phase II addresses this gap
 by evaluating the complete path from generated bits to recovered bits.
 
-\section{Comparison of Evaluation Practices}
+\subsection{Comparison of Evaluation Practices}
 Three evaluation practices can be distinguished in the reported literature.
 The first reports only a classifier accuracy, which is useful for comparing
 recognition models but does not show how the decision affects a receiver. The
@@ -378,7 +376,7 @@ symbols may still produce a low packet-success rate when a long frame is
 declared unsuccessful after one error. The report therefore avoids using one
 metric as a substitute for the complete receiver result.
 
-\section{Design Choices from the Review}
+\subsection{Design Choices from the Review}
 The review led to four design choices. First, the modulation set contains
 both phase-only formats and a rectangular amplitude-and-phase format. This
 allows the receiver to be tested on different decision geometries. Second,
@@ -389,16 +387,16 @@ learning model. Finally, the estimator is based on constellation distance,
 which makes each decision traceable and leaves a clear path for replacing it
 with a trained model in future work.
 
-\section{Summary}
+\subsection{Summary}
 The literature supports the need for automatic modulation recognition, but
 it also shows that a classification result is only one part of a receiver.
 The Phase-II work adds a controlled communication link around modulation
 recognition. This arrangement makes the effect of modulation estimation
 visible in the final bit and packet metrics.
 
-\chapter{Theoretical Background}
+\chapter{Theoretical Background, Dataset, and Preprocessing}
 
-\section{Baseband Signal Model}
+\section{Signal Representation and Modulation}
 A passband signal can be represented in complex baseband form as
 \begin{equation}
 x[n]=I[n]+jQ[n],
@@ -413,7 +411,7 @@ $x[0],x[1],\ldots,x[N-1]$. The receiver observes a corrupted sequence and
 must estimate the format before applying a symbol-to-bit mapping. The
 quality of this estimate affects every subsequent stage.
 
-\section{Digital Modulation Families}
+\subsection{Digital Modulation Families}
 BPSK uses two opposite phase points and carries one bit per symbol. Its large
 decision separation makes it robust, but its spectral efficiency is low.
 QPSK uses four phase points and carries two bits per symbol, providing a
@@ -439,7 +437,7 @@ QPSK & 4 & 2 & Four phase states and moderate spectral efficiency.\\
 \end{tabular}
 \end{table}
 
-\section{Channel Impairments}
+\section{Channel Effects and Equalization}
 The Phase-II received signal is modelled as
 \begin{equation}
 y[n]=h\,x[n]e^{j(2\pi\Delta f n+\phi)}+w[n],
@@ -456,7 +454,7 @@ constellation, while frequency offset produces a rotation that changes with
 sample index. These impairments test different aspects of receiver
 correction and constellation recognition.
 
-\section{Effect of Individual Channel Terms}
+\subsection{Effect of Individual Channel Terms}
 The four channel terms affect the receiver in different ways. AWGN moves
 each sample independently and changes the spread of the constellation.
 Block-Rayleigh fading changes the complex gain of the complete frame and
@@ -473,7 +471,7 @@ of 16-QAM points incorrectly scaled. The Phase-II sequence therefore
 corrects both the carrier terms and the block channel before estimating the
 format.
 
-\section{Equalization Error and Noise Enhancement}
+\subsection{Equalization Error and Noise Enhancement}
 The equalized sample is obtained by dividing by the estimated channel
 coefficient. When the magnitude of the coefficient is small, this division
 also amplifies the noise component. This is a known trade-off of
@@ -484,9 +482,9 @@ The present experiment keeps the equalization rule fixed across all SNR
 values. This makes the result useful for studying the adaptive decision
 rather than hiding a weak channel realization through a changing
 equalization parameter. The resulting high-SNR error floor is discussed in
-Chapter 7 as a consequence of the complete receiver chain.
+Chapter 6 as a consequence of the complete receiver chain.
 
-\section{Why a Common Power Reference is Required}
+\subsection{Why a Common Power Reference is Required}
 The modulation formats carry different numbers of bits per symbol and have
 different geometries. If their average powers were not normalized, a
 format with a larger amplitude would receive an artificial SNR advantage.
@@ -495,7 +493,7 @@ channel distortion, and receiver decisions. It also makes the throughput
 comparison meaningful because a larger rate is not obtained simply by
 transmitting a larger signal.
 
-\section{Signal-to-Noise Ratio}
+\section{Receiver Models and Synchronization}
 The signal-to-noise ratio is defined as
 \begin{equation}
 \mathrm{SNR}_{dB}=10\log_{10}\left(\frac{P_s}{P_n}\right),
@@ -505,7 +503,7 @@ power. The simulation normalizes the candidate constellations and scales
 complex Gaussian noise from the selected SNR so that the modulation formats
 are compared under one common convention.
 
-\section{Synchronization and Equalization}
+\subsection{Synchronization and Equalization}
 In a practical receiver, synchronization includes automatic gain control,
 timing recovery, carrier-frequency estimation, carrier-phase recovery, and
 channel estimation. Phase II uses a pilot-assisted simulation estimate for
@@ -520,14 +518,14 @@ The corrected samples are normalized before their distance to each candidate
 constellation is calculated. The limitation of this controlled estimate is
 explicitly discussed in the results chapter.
 
-\section{AMC Approaches}
+\subsection{AMC Approaches}
 The project distinguishes three receiver actions. A fixed receiver applies
 one known demodulator to every frame. A classifier-only receiver produces a
 label but does not recover information. The proposed adaptive receiver
 estimates the format and passes the decision to the corresponding
 demodulator. This third arrangement is the focus of Phase II.
 
-\section{Communication Metrics}
+\section{Communication Metrics and Reliability}
 The bit error rate and symbol error rate are
 \begin{equation}
 \mathrm{BER}=\frac{N_{\mathrm{bit,error}}}{N_{\mathrm{bit,total}}},
@@ -540,7 +538,7 @@ the effective throughput is the average of $b_m$ multiplied by the
 packet-success indicator. Therefore, packet success is stricter than BER
 and exposes the practical effect of even a small number of bit errors.
 
-\section{Bit Mapping and Symbol Decisions}
+\subsection{Bit Mapping and Symbol Decisions}
 For a modulation order $M$, the input stream is divided into groups of
 $\log_2 M$ bits. Each group is assigned to one point in the normalized
 constellation. The same mapping is used in reverse at the receiver after a
@@ -555,7 +553,7 @@ bits per symbol, but its inner points can be confused with adjacent points
 after noise and amplitude distortion. These differences explain why one
 common SNR does not produce the same BER for all formats.
 
-\section{Frame-Level Reliability}
+\subsection{Frame-Level Reliability}
 If the probability of a bit error is $p_b$ and a frame contains $L$ bits,
 the idealized probability of a completely correct frame is approximately
 \begin{equation}
@@ -568,7 +566,7 @@ long frame. In the experiment, the frame length changes with modulation
 order because the symbol count is fixed, so the measured packet metric also
 reflects the information load of each format.
 
-\section{Throughput Definition}
+\subsection{Throughput Definition}
 The nominal information rate of a modulation is its bits-per-symbol value.
 The effective value reported in this project multiplies that value by the
 packet-success indicator before averaging over frames:
@@ -581,7 +579,7 @@ loss, or hardware latency. It is intended to compare the useful information
 delivered by the adaptive and fixed receivers under the same simulation
 conditions.
 
-\section{Interpretation of Decision Accuracy}
+\subsection{Interpretation of Decision Accuracy}
 Decision accuracy measures whether the estimated modulation label matches
 the transmitted label. It does not measure whether all symbols are correct.
 For example, at 10 dB the measured decision accuracy is 99.5 percent, while
@@ -590,9 +588,8 @@ can identify the family correctly while individual noisy samples cross
 decision boundaries. The separation of these two measurements is one of the
 main reasons for using a complete link experiment.
 
-\chapter{Dataset and Preprocessing}
 
-\section{Phase-II Data Generation}
+\section{Phase-II Data and Modulation Classes}
 Unlike a classification-only experiment, the Phase-II link begins with
 information bits rather than pre-labelled signal windows. For every frame,
 a reproducible random generator creates a binary sequence. One of the four
@@ -606,7 +603,7 @@ bits, QPSK frames contain 512 bits, 8-PSK frames contain 768 bits, and
 packet-level comparisons consistent while allowing the information rate to
 change with modulation order.
 
-\section{Modulation Classes}
+\subsection{Modulation Classes}
 \begin{table}[htbp]
 \centering
 \small
@@ -624,14 +621,14 @@ QPSK & 2 & Fixed-receiver comparison format.\\
 \end{tabular}
 \end{table}
 
-\section{Constellation Normalization}
+\subsection{Constellation Normalization}
 The constellation points are normalized to a common average-power
 convention. This avoids giving one format an artificial advantage because
 of a larger absolute amplitude. After channel correction, the received
 symbols are placed on the same scale before nearest-point distances are
 compared.
 
-\section{Channel Data Preparation}
+\section{Channel Preparation and Receiver Preprocessing}
 For each generated frame, the channel draws a block-Rayleigh coefficient,
 carrier phase, frequency offset, and complex AWGN realization. The SNR is
 selected from the sweep
@@ -642,28 +639,28 @@ The transmitted bits, transmitted symbols, received samples, estimated
 format, recovered bits, and error counts are retained until all frame-level
 metrics have been calculated.
 
-\section{Preprocessing at the Receiver}
+\subsection{Preprocessing at the Receiver}
 The receiver applies the inverse simulated carrier rotation and equalizes
 the block channel before estimation. The corrected samples are normalized
 using the candidate constellation scale. This operation is not a
 replacement for a practical timing loop; it is a controlled preprocessing
 stage that makes the contribution of adaptive modulation measurable.
 
-\section{Experiment Split and Repetition}
+\subsection{Experiment Split and Repetition}
 The communication experiment is not divided into train, validation, and test
 subsets because it is a link simulation rather than a supervised training
 run. Instead, every SNR value is evaluated using 200 independently generated
 frames with seed 42. The same modulation list, frame length, channel model,
 and metric definitions are used at every SNR.
 
-\section{Data Integrity and Reproducibility}
+\section{Reproducibility and Data Limitations}
 The complete numerical arrays are written to a JSON record. This record
 contains the SNR values, adaptive and fixed-receiver BER and SER, decision
 accuracy, packet success, throughput, modulation list, frame count, and seed.
 Figures are generated from the same record, preventing manual transcription
 errors between the experiment and the report.
 
-\section{Limitations of the Generated Data}
+\subsection{Limitations of the Generated Data}
 The data is generated by a controlled software channel and therefore does
 not include antenna response, analog filtering, oscillator phase noise,
 frequency-selective multipath, timing drift, or hardware nonlinearity. The
@@ -671,7 +668,7 @@ generated frames are appropriate for algorithm verification and comparative
 analysis, but a future SDR experiment is required before making claims about
 over-the-air performance.
 
-\section{Data Record Structure}
+\section{Data Records and Quality Control}
 Every frame has a corresponding record containing the selected modulation,
 SNR, channel realization, transmitted bits, received samples, estimated
 modulation, recovered bits, and error counts. The experiment driver reduces
@@ -685,7 +682,7 @@ curves is not dependent on the order in which a plotting script happens to
 read a dictionary. The PNG figures are presentation views of this record;
 they are not manually redrawn result diagrams.
 
-\section{Normalization Checks}
+\subsection{Normalization Checks}
 Before the channel is applied, the average power of each normalized
 constellation is checked. This check is important because the SNR sweep is
 meaningful only when the formats are compared at a common reference power.
@@ -694,7 +691,7 @@ convention before distance scores are calculated. A gain mismatch would
 otherwise make the estimator prefer a format for amplitude reasons rather
 than for its geometric structure.
 
-\section{Quality-Control Cases}
+\subsection{Quality-Control Cases}
 Three simple cases are used before the full sweep. In the first case, a
 clean frame is modulated and demodulated without a channel; all recovered
 bits must match. In the second case, an invalid modulation name or an
@@ -706,7 +703,7 @@ errors.
 
 \chapter{Proposed Methodology and Model Design}
 
-\section{End-to-End Pipeline}
+\section{End-to-End Pipeline and Transmitter}
 The proposed Phase-II pipeline is
 \begin{equation}
 \begin{aligned}
@@ -731,21 +728,21 @@ the modulation decision controls a subsequent physical-layer operation.
 \label{fig:pipeline}
 \end{figure}
 
-\section{Transmitter Model}
+\subsection{Transmitter Model}
 The transmitter selects a modulation and groups the random bits into
 symbols. The mapper produces normalized complex points according to the
 selected constellation. The mapping is deterministic and is reused by the
 corresponding demodulator, so a clean round-trip test should recover all
 bits exactly.
 
-\section{Channel Model}
+\subsection{Channel Model}
 The channel applies block fading, carrier rotation, and AWGN in sequence.
 Block fading changes the amplitude and phase of a complete frame. Carrier
 phase offset rotates the constellation, while frequency offset causes a
 progressive rotation. AWGN controls the SNR-dependent uncertainty that
 eventually produces both estimator errors and symbol errors.
 
-\section{Receiver Front-End}
+\section{Receiver Front-End and Modulation Estimation}
 The receiver front-end reverses the simulated carrier rotation and divides by
 the block channel coefficient. The output is a corrected complex sequence.
 In an SDR implementation, this stage would be replaced by a timing
@@ -753,7 +750,7 @@ recovery loop, pilot detector, carrier-recovery loop, and channel estimator.
 The current design keeps the estimate controlled so that the adaptive
 demodulation contribution can be isolated.
 
-\section{Constellation-Distance Estimator}
+\subsection{Constellation-Distance Estimator}
 Let $\mathcal{C}_m$ denote the normalized constellation for candidate format
 $m$. For each corrected received sample, the estimator finds the nearest
 point in $\mathcal{C}_m$ and calculates the average distance $d_m$. It then
@@ -764,7 +761,7 @@ selects
 where the penalty discourages a high-order constellation from winning only
 because it contains more possible points.
 
-\section{Adaptive Demodulator}
+\section{Adaptive Demodulation and Baseline}
 The estimated format selects one of four demodulation rules. Each corrected
 sample is assigned to its nearest point, and the point index is converted
 back to bits using the transmitter's mapping. The recovered bits are aligned
@@ -772,14 +769,14 @@ with the original frame and compared bit by bit. The estimator decision is
 recorded separately so that decision errors and within-format detection
 errors can be distinguished.
 
-\section{Fixed-QPSK Baseline}
+\subsection{Fixed-QPSK Baseline}
 The fixed-QPSK receiver applies the QPSK demodulator regardless of the
 transmitted format. It represents a system that does not perform modulation
 adaptation. Its performance is expected to remain poor for BPSK, 8-PSK, and
 16-QAM frames, but it provides a useful reference for measuring the value of
 adaptive selection.
 
-\section{Failure Propagation}
+\subsection{Failure Propagation}
 The system has a clear failure chain. At low SNR, constellation points
 overlap and the estimator may choose the wrong format. The wrong format
 selects an incompatible demodulator, which can create many bit errors.
@@ -787,13 +784,13 @@ Even when the estimated format is correct, noise can move individual points
 across decision boundaries. A single bit error is sufficient to mark a
 complete packet unsuccessful.
 
-\section{Design Rationale}
+\section{Design Rationale and Estimator Behavior}
 The Phase-II estimator is deliberately interpretable. The candidate
 constellations, distance scores, selected modulation, recovered symbols, and
 final bit metrics can all be inspected. This design also provides a baseline
 for future replacement by a trained CNN or a confidence-aware estimator.
 
-\section{Detailed Receiver Sequence}
+\subsection{Detailed Receiver Sequence}
 The receiver processes one frame in a fixed order. It first removes the
 known simulated carrier rotation and compensates the block channel. It then
 computes candidate distances for all four constellations. The minimum
@@ -808,7 +805,7 @@ measuring decision accuracy and for calculating the reference errors. The
 demodulator receives the estimate produced by the receiver, which makes the
 adaptive path a genuine decision-dependent pipeline.
 
-\section{Estimator Penalty and Bias}
+\subsection{Estimator Penalty and Bias}
 The number of points in a constellation affects the average nearest-point
 distance. A high-order format has more candidate points and can sometimes
 obtain a lower unpenalized distance even when the received samples are
@@ -823,7 +820,7 @@ SNR is not produced by changing a tuning parameter at each point. A future
 version can select this parameter using a separate validation experiment or
 replace the distance rule with a learned confidence model.
 
-\section{Error Propagation Paths}
+\section{Error Paths, Complexity, and Algorithm}
 There are two main paths from a noisy sample to an incorrect frame. In the
 first path, the constellation estimator selects the wrong format. The
 demodulator then uses an incompatible geometry and a large number of bits
@@ -832,7 +829,7 @@ second path, the format estimate is correct but one or more samples cross a
 decision boundary. This produces symbol and bit errors without reducing
 decision accuracy.
 
-\section{Complexity Considerations}
+\subsection{Complexity Considerations}
 For a frame containing $N$ received symbols and candidate constellations
 $\mathcal{C}_m$, the distance calculation requires approximately
 \[
@@ -844,7 +841,7 @@ offline experiments and small real-time demonstrations. A deployed receiver
 could reduce the cost using a hierarchical classifier, moment-based
 pre-screening, or a neural model followed by a small verification step.
 
-\section{Algorithmic Procedure}
+\subsection{Algorithmic Procedure}
 The receiver applies the same sequence to every frame, independent of the
 transmitted format. First, the received samples are corrected using the
 simulated frame-level estimates. Next, the distance score is calculated for
@@ -859,7 +856,7 @@ would measure a known-modulation receiver rather than an adaptive one. The
 true label is used only after recovery, for decision-accuracy calculation
 and for grouping the results during analysis.
 
-\section{Confidence and Decision Margin}
+\section{Confidence and Channel Consistency}
 The difference between the smallest and second-smallest candidate scores
 can be used as a simple decision margin. A large margin indicates that one
 constellation explains the corrected samples better than the alternatives.
@@ -871,9 +868,9 @@ frames, but the margin provides a direct extension for future work. A
 receiver could declare an uncertain frame, select a robust fallback
 demodulator, or request additional observations. Such a confidence layer
 would be especially useful in the 8--10 dB transition region identified in
-Chapter 7.
+Chapter 6.
 
-\section{Channel and Receiver Consistency}
+\subsection{Channel and Receiver Consistency}
 The simulated correction stage uses the same channel parameter convention
 as the channel generator. This makes it possible to isolate modulation
 selection and bit recovery. In a practical receiver, the correction values
@@ -883,21 +880,21 @@ channel-estimation imperfections are added.
 
 \chapter{Implementation and Experimental Setup}
 
-\section{Software and Tools}
+\section{Tools, Environment, and Link Parameters}
 The project is implemented in Python using NumPy for numerical operations,
 Matplotlib for figures, and pytest for automated verification. The source is organized into reusable
 communication primitives, an experiment driver, visualization utilities,
 tests, and report artifacts. The report does not include executable command
 blocks; the repository documentation contains the operational instructions.
 
-\section{Experimental Environment}
+\subsection{Experimental Environment}
 The final communication experiment is deterministic at the experiment level.
 The random seed is 42, the frame length is 256 symbols, and 200 frames are
 processed at each SNR. The channel and estimator parameters are held
 constant across the sweep, allowing changes in the curves to be interpreted
 primarily as SNR effects.
 
-\section{Hyperparameters and Link Parameters}
+\subsection{Hyperparameters and Link Parameters}
 \begin{table}[htbp]
 \centering
 \small
@@ -921,7 +918,7 @@ Estimator & Penalized nearest-constellation distance\\
 \end{tabular}
 \end{table}
 
-\section{Evaluation Metrics}
+\section{Metrics, Procedure, and Verification}
 Five primary metrics are calculated. BER counts erroneous bits, SER counts
 erroneous symbols, and modulation-decision accuracy counts correct format
 estimates. Packet success requires every bit in a frame to be correct.
@@ -929,7 +926,7 @@ Effective throughput weights the bits-per-symbol value of each successful
 frame by its packet-success indicator. These metrics are reported together
 because no single value captures the complete receiver behavior.
 
-\section{Experimental Procedure}
+\subsection{Experimental Procedure}
 At each SNR, the experiment generates 200 frames. For every frame it
 selects a modulation, creates bits, maps them to symbols, applies the channel,
 corrects the received sequence, estimates the modulation, demodulates the
@@ -937,19 +934,22 @@ symbols, and calculates errors. The same transmitted frame is also processed
 by the fixed-QPSK reference. Aggregate arrays are saved before figures are
 created.
 
-\section{Verification}
+\subsection{Verification}
 Automated tests cover clean modulation round trips, validation of invalid
 inputs, deterministic data handling, and clean constellation identification.
 The report source is checked for balanced LaTeX environments, existing
 figure references, and the required style dependencies. These checks
 supplement the numerical experiment.
 
-\section{Reproducibility Record}
-The JSON result record stores the seed, frame count, SNR list, modulation
-list, adaptive metrics, and fixed-QPSK metrics. The figures are generated
-from the same values used in the tables.
+\subsection{Reproducibility Record}
+The final experiment uses a seed of 42, 256 symbols per frame, 200 frames at
+each SNR, and SNR values from $-4$ to $16$ dB in 2 dB steps. The JSON result
+record stores the complete adaptive and fixed-QPSK arrays used by the tables
+and figures. It also stores the modulation list and frame count so that the
+reported curves can be traced to one defined experiment. The figures are
+generated from the same values used in the tables.
 
-\section{Implementation Modules}
+\section{Modules, Conventions, and Parameters}
 The implementation is divided into modulation, channel, receiver, metric,
 and experiment-driver responsibilities. The modulation functions define the
 constellations and bit mappings. The channel functions apply fading, carrier
@@ -964,7 +964,7 @@ algorithmic behaviour without reproducing source-code listings, while the
 repository retains the implementation files used to produce the numerical
 results.
 
-\section{Numerical Conventions}
+\subsection{Numerical Conventions}
 Complex samples use NumPy complex arrays and the real and imaginary parts
 represent the in-phase and quadrature components. Random numbers are
 generated from a fixed seed at the experiment level. SNR values are stored
@@ -972,7 +972,7 @@ in decibels, while noise scales are calculated in linear power units before
 being applied to the complex samples. Percentages in the report are rounded
 for readability; the JSON record retains the underlying decimal values.
 
-\section{Parameter Selection}
+\subsection{Parameter Selection}
 The frame length of 256 symbols gives enough samples for a constellation
 estimate while keeping one experiment run manageable. Two hundred frames
 per SNR provide a meaningful packet-success count without making the
@@ -980,7 +980,7 @@ experiment dependent on a single channel realization. The SNR interval from
 $-4$ to $16$ dB covers the transition from an unusable low-SNR link to a
 high-SNR link where modulation decisions are stable.
 
-\section{Setup Limitations}
+\section{Setup Limitations and Resource Use}
 Repeating the experiment with the same seed reproduces the stored numerical
 record. Repeating it with a different seed is expected to change individual
 frames and slightly change the aggregate values, especially packet success,
@@ -988,7 +988,7 @@ because packet success is a binary frame-level metric. The experiment is
 therefore deterministic for comparison, but the result should not be read as
 an exact performance guarantee for every random channel realization.
 
-\section{Runtime and Resource Considerations}
+\subsection{Runtime and Resource Considerations}
 The communication experiment is dominated by the repeated distance
 calculation for the candidate constellations. Its memory requirement is
 small because one frame is processed before the aggregate arrays are
@@ -1003,7 +1003,7 @@ and channel models can be added to test generality. In both cases the
 result record should be extended before the report tables are updated so
 that every new curve remains traceable to an experiment setting.
 
-\section{Frame Processing and Storage}
+\section{Frame Processing and Experiment Checks}
 One frame is processed completely before the aggregate arrays are updated.
 The transmitter bits and symbols are kept as the reference, while the
 received and corrected arrays are temporary processing values. The
@@ -1011,21 +1011,21 @@ experiment stores aggregate metrics by SNR rather than storing every noisy
 sample in the final result file. This keeps the numerical record compact
 while preserving the values needed for all report figures and tables.
 
-\section{Input and Output Checks}
+\subsection{Input and Output Checks}
 Before the link experiment begins, the implementation checks the modulation
 name, the number of bits required for the selected symbol mapping, the frame
 length, and the dimensions of the complex arrays. After processing, the
 number of recovered bits is checked against the number of transmitted bits.
 These checks prevent a shape error from appearing as a communication result.
 
-\section{Experiment Repetition Strategy}
+\subsection{Experiment Repetition Strategy}
 The SNR sweep is repeated with the same frame count and modulation selection
 rule at every point. The channel parameters are redrawn for each frame,
 while the experiment seed fixes the overall sequence of draws. This gives
 each SNR point the same number of opportunities for a successful packet and
 makes the change in the curves primarily a result of channel quality.
 
-\section{Implementation Limitations}
+\section{Implementation Boundaries and Module Responsibilities}
 The present code is intentionally focused on the communication path. It
 does not yet implement a real-time stream buffer, timing recovery from an
 unknown sample clock, or a hardware interface. It also uses one
@@ -1033,7 +1033,7 @@ frame-level fading coefficient rather than a time-varying multipath model.
 These are implementation boundaries for the current phase and form direct
 requirements for the next receiver version.
 
-\section{Software Module Responsibilities}
+\subsection{Software Module Responsibilities}
 \begin{table}[htbp]
 \centering
 \small
@@ -1059,15 +1059,22 @@ learned estimator to replace one stage without changing the metric
 definitions. It also makes it possible to test a clean mapper and
 demodulator before the channel is introduced.
 
+\subsection{Files Supplied with the Report}
+The package contains the report source, SVNIT style file, logo, figures,
+JSON result record, communication module, experiment driver, and tests. The
+main result figures are stored individually rather than as one combined
+panel. This allows each graph to be read clearly in the report and used
+separately in a presentation or review.
+
 \chapter{Results and Discussion}
 
-\section{Training Dynamics}
+\section{Overall Performance and SNR Results}
 Phase II is evaluated as a communication-link experiment. Consequently, the
 primary result is the SNR-dependent receiver behavior and the measured
 relationship between modulation selection, bit recovery, packet success,
 and throughput.
 
-\section{Overall Communication Performance}
+\subsection{Overall Communication Performance}
 The adaptive receiver has two operating regions. From $-4$ to approximately
 8 dB, noise and fading make the four constellations difficult to distinguish.
 From 10 dB onward, the modulation decision becomes reliable and the BER and
@@ -1109,7 +1116,7 @@ because it exposes the operating limit of the complete communication chain.
 \label{fig:phase2throughput}
 \end{figure}
 
-\section{SNR-Wise Performance}
+\subsection{SNR-Wise Performance}
 \begin{table}[htbp]
 \centering
 \small
@@ -1134,14 +1141,14 @@ correct symbol decisions. At 12 dB, BER decreases to 1.85\% and packet
 success increases to 54.5\%. At 16 dB, the adaptive receiver enters its
 most reliable measured operating point.
 
-\section{High-SNR Performance}
+\section{High-, Mid-, and Low-SNR Performance}
 At 16 dB, measured BER is 0.095\% and SER is 0.172\%, with 100\%
 modulation-decision accuracy. Packet success is 75.5\% because a packet
 fails when any bit in its 256-symbol frame is incorrect. Effective
 throughput reaches 1.888 bits/symbol because successful frames contribute
 according to their modulation order.
 
-\section{Complete SNR Sweep}
+\subsection{Complete SNR Sweep}
 Table~\ref{tab:fullsnrresults} lists every SNR value in the final sweep.
 The low-SNR rows show that a receiver can produce a modulation decision for
 some frames even when no complete packet is recovered. From 8 dB onward the
@@ -1175,14 +1182,14 @@ $-2$ dB & 72.00\% & 95.67\% & 20.5\% & 0.0\% & 0.000\\
 \end{tabular}
 \end{table}
 
-\section{Low-SNR Performance}
+\subsection{Low-SNR Performance}
 At $-4$ dB, adaptive BER is approximately 0.710 and modulation-decision
 accuracy is 22.5\%. Through 8 dB, the estimator remains uncertain and packet
 success is zero or low. This region is valuable for analysis because it
 reveals where an adaptive receiver needs a confidence threshold, fallback to
 a robust modulation, error-control coding, or retransmission.
 
-\section{Comparison with Fixed QPSK}
+\section{Adaptive Performance by Modulation}
 The fixed-QPSK receiver maintains BER between approximately 0.57 and 0.65
 over much of the sweep because it is mismatched to BPSK, 8-PSK, and 16-QAM
 frames. The adaptive receiver improves rapidly after the modulation
@@ -1204,7 +1211,7 @@ change in how a label is reported.
 \label{fig:phase2sercomparison}
 \end{figure}
 
-\section{Interpretation by Modulation Order}
+\subsection{Interpretation by Modulation Order}
 BPSK contributes one information bit per symbol and has the largest
 decision margin among the four formats. QPSK increases the information rate
 while retaining phase-only detection. 8-PSK and 16-QAM carry more
@@ -1219,7 +1226,7 @@ to every frame. Its relatively flat BER curve therefore indicates the cost
 of a receiver that does not adapt, while the adaptive curve shows the
 benefit obtained after the modulation decision becomes reliable.
 
-\section{Result Traceability}
+\section{Traceability and Error Analysis}
 The individual result figures, complete SNR table, and summary values in the
 abstract are derived from the same JSON record. The result manifest records
 the seed, number of frames, modulation set, and best measured operating
@@ -1228,7 +1235,32 @@ into tables. The underlying values remain available for rechecking without
 changing the report text.
 
 
-\section{Error Analysis and Observations}
+\subsection{What the Current Result Demonstrates}
+The result demonstrates that modulation recognition can be connected to an
+adaptive demodulator and evaluated with physical-layer metrics. It also
+demonstrates that the communication result contains more information than
+the decision label. At 10 dB the label is correct for 99.5 percent of the
+frames, yet the bit and packet results still show substantial loss. At
+16 dB, the label is correct for every frame in the experiment, but the
+remaining BER confirms that symbol detection and packet delivery must still
+be measured separately.
+
+\subsection{Checks on the Main Numerical Claims}
+The main numerical claims can be checked directly from the final SNR table.
+At 16 dB, the BER and SER are below one percent, decision accuracy is
+100 percent, packet success is 75.5 percent, and throughput is 1.888
+bits/symbol. At 10 dB, the decision accuracy is 99.5 percent while BER is
+4.69 percent. At 8 dB, decision accuracy falls to 47 percent and packet
+success is 18 percent. These three points cover the high, transition, and
+low-reliability regions without relying on a single curve.
+
+The fixed-QPSK comparison gives a second check on the adaptive result. At
+16 dB the fixed receiver still has 59.45 percent BER, while the adaptive
+receiver has 0.095 percent BER. Both paths process the same corrected
+frames, so the difference is produced by demodulator selection rather than
+by a different channel sweep.
+
+\subsection{Error Analysis and Observations}
 Three error sources dominate the results. First, noise causes constellation
 overlap and estimator ambiguity. Second, fading changes the received
 amplitude and effective SNR from frame to frame. Third, residual correction
@@ -1236,7 +1268,7 @@ error moves points across decision boundaries even when the modulation
 decision is correct. Packet success combines all of these effects and is
 therefore stricter than BER or SER.
 
-\section{Practical Considerations}
+\subsection{Practical Considerations}
 The current system is suitable for algorithm verification and controlled
 comparison. A real receiver must estimate channel and carrier parameters
 from noisy pilots, handle timing uncertainty, and process samples under
@@ -1244,7 +1276,17 @@ latency and memory constraints. The estimator can later be replaced by a
 trained CNN, but the communication metrics should remain because they
 measure the usefulness of the recognition decision.
 
-\section{Limitations of the Results}
+\subsection{Implications for System Design}
+If packet delivery is more important than spectral efficiency, the receiver
+can use the decision margin to avoid high-order formats in the transition
+region. If throughput is the main objective, higher-order formats can be
+allowed when the channel estimate and modulation decision are reliable.
+Forward-error correction and interleaving would change the relationship
+between BER and packet success, but they would not remove the need for
+modulation estimation. The present uncoded result is therefore a useful
+reference before coding is introduced.
+
+\section{Limitations and Statistical Reliability}
 The experiment uses pilot-assisted simulation correction, flat block fading,
 an uncoded link, and a constellation-distance estimator. It does not include
 pulse shaping, timing recovery, frequency-selective multipath, Doppler,
@@ -1252,7 +1294,7 @@ oscillator phase noise, nonlinear amplification, or over-the-air hardware.
 The numerical results should therefore be interpreted as a reproducible
 Phase-II software baseline.
 
-\section{Statistical Reliability of the Sweep}
+\subsection{Statistical Reliability of the Sweep}
 Each SNR point contains 200 frames, so the packet-success percentage changes
 in increments of 0.5 percentage points. This resolution is sufficient to
 show the transition from no successful packets to a stable high-SNR region,
@@ -1266,7 +1308,7 @@ from frame counts. These metrics therefore have different statistical
 granularities. Reporting them together avoids treating a frame-level
 percentage as if it had the same uncertainty as a bit-level percentage.
 
-\section{Engineering Meaning of the Transition Region}
+\subsection{Engineering Meaning of the Transition Region}
 The interval from 8 to 10 dB is the most informative part of the measured
 curve. At 8 dB, decision accuracy is only 47 percent and packet success is
 18 percent. At 10 dB, decision accuracy rises to 99.5 percent and packet
@@ -1275,7 +1317,23 @@ constellation estimator is operating near a separability boundary. A
 practical receiver could use this region to trigger a conservative fallback,
 request retransmission, or reduce the modulation order.
 
-\section{Relationship Between the Individual Curves}
+\subsection{Recommended Operating Regions}
+The measured curves suggest three practical operating regions. Below
+approximately 8 dB, the receiver is not dependable for uncoded packet
+delivery because decision accuracy and packet success are low. Between 8
+and 12 dB, the receiver is in a transition region where a confidence
+threshold, retransmission, or robust fallback would be useful. Above 12 dB,
+the modulation decision is stable, although residual bit errors still
+prevent every frame from being correct.
+
+These regions are not universal channel limits. They belong to the selected
+frame length, modulation set, channel model, correction method, and number
+of experiment frames. Their value is that they translate the curves into a
+receiver design decision: the same estimator can be used continuously, but
+its output should be trusted differently depending on the measured signal
+quality.
+
+\section{Interpreting the Result Curves}
 The individual plots show related but different aspects of the same
 receiver. BER and SER decrease when corrected samples remain inside their
 intended decision regions. Decision accuracy measures whether the receiver
@@ -1290,7 +1348,7 @@ nonzero because some samples are still close to decision boundaries. Packet
 success increases more slowly because a frame contains hundreds of symbols.
 This relationship is visible only when the results are plotted separately.
 
-\section{Interpretation of the Error Floor}
+\subsection{Interpretation of the Error Floor}
 The high-SNR point does not produce zero BER. The remaining errors are
 consistent with the combination of residual correction error, fading
 realizations, and higher-order modulation points. The result is not an
@@ -1298,7 +1356,7 @@ indication that the estimator failed at 16 dB; the decision accuracy is
 100 percent there. Instead, it shows that a correct modulation family is
 necessary but not sufficient for error-free symbol decisions.
 
-\section{Packet Success and Frame Length}
+\subsection{Packet Success and Frame Length}
 Packet success depends on the number of bits in a frame. A QPSK frame with
 256 symbols carries 512 bits, while a 16-QAM frame carries 1024 bits.
 Consequently, a small average bit error rate can still lead to many
@@ -1306,7 +1364,7 @@ unsuccessful frames when the information payload is long. This is why the
 throughput result is lower than the nominal average bits per symbol and why
 packet success is retained as a separate engineering metric.
 
-\section{Usefulness of the Separate Result Figures}
+\subsection{Usefulness of the Separate Result Figures}
 The BER, SER, decision-accuracy, packet-success, throughput, and
 adaptive-versus-fixed comparison figures are generated separately from the
 same result record. This presentation avoids compressing unrelated scales
@@ -1315,20 +1373,23 @@ report or viewed independently during evaluation.
 
 \chapter{Conclusion and Future Work}
 
-\section{Conclusion}
-This project developed a complete Phase-II adaptive digital communication
-receiver. The system generates information bits, supports four modulation
-formats, models channel and carrier impairments, corrects the received
-sequence, estimates the modulation, selects a demodulator, and evaluates
-recovered information through communication metrics.
+\section{Conclusion and Contributions}
+This Phase-II project extends automatic modulation classification into a
+complete adaptive digital communication receiver. It connects information
+generation and modulation to channel modelling, receiver correction,
+modulation estimation, demodulator selection, and bit recovery. Evaluating
+the full path shows how a recognition decision affects communication
+reliability rather than treating a modulation label as the final result.
 
-The final experiment shows a clear SNR-dependent operating region. At
-16 dB, the adaptive receiver achieves 0.095\% BER, 0.172\% SER, 100\%
-decision accuracy, 75.5\% packet success, and 1.888 bits/symbol throughput.
-The difference between 99.5\% decision accuracy and 4.69\% BER at 10 dB
-also demonstrates why end-to-end communication evaluation is necessary.
+The measured results establish a clear SNR-dependent operating region. At
+16 dB, the receiver achieves 0.095\% BER, 0.172\% SER, 100\% modulation
+decision accuracy, 75.5\% packet success, and 1.888 bits/symbol effective
+throughput. At 10 dB, decision accuracy is 99.5\% while BER remains 4.69\%.
+Together, these results show that correct modulation identification is
+necessary but does not guarantee error-free symbol or packet recovery;
+communication metrics must be considered together.
 
-\section{Contributions}
+\subsection{Project Contributions}
 \begin{itemize}
 \item Designed a transmitter--channel--receiver Phase-II architecture.
 \item Implemented BPSK, QPSK, 8-PSK, and 16-QAM symbol processing.
@@ -1340,14 +1401,23 @@ also demonstrates why end-to-end communication evaluation is necessary.
 \item Created the result record, figures, tests, and supporting project files.
 \end{itemize}
 
-\section{Limitations}
+The evaluation also established three lessons. Recognition and
+communication performance should not be treated as identical; packet
+success is a useful strict measure for a receiver-focused project; and a
+controlled simulation can expose the interaction between modulation order,
+channel quality, and receiver adaptation before hardware resources are
+introduced. Keeping the experiment record separate from the report narrative
+preserves full numerical values while allowing rounded figures and tables to
+be revised without changing the receiver implementation.
+
+\section{Limitations and Future Directions}
 The present receiver is a controlled simulation with pilot-assisted
 correction and no error-control coding. It does not yet include a complete
 timing loop, online CNN inference, multipath, Doppler, or SDR measurements.
 These limitations define the boundary of the current claims rather than
 invalidating the measured software comparison.
 
-\section{Future Work}
+\subsection{Future Work}
 The next stage should implement noisy-pilot timing and carrier recovery,
 replace the controlled correction with a practical channel estimator, and
 connect the learned classifier to the live receiver path. Confidence-aware
@@ -1356,21 +1426,7 @@ channels, Doppler, oscillator phase noise, and nonlinear RF effects should
 then be evaluated. Finally, the complete system should be tested on an SDR
 using recorded and over-the-air signals.
 
-\section{Lessons from the Phase-II Evaluation}
-The first lesson is that recognition and communication performance should
-not be treated as identical. The second is that packet success is a useful
-strict measure for a project that intends to describe a receiver rather than
-only a classifier. The third is that a controlled simulation can expose the
-interaction between modulation order, channel quality, and receiver
-adaptation before hardware resources are introduced.
-
-The evaluation also identified the importance of keeping the experiment
-record separate from the report narrative. The report uses rounded values
-for readability, while the result file preserves the full arrays. This
-separation makes it possible to revise a figure or table without changing
-the receiver implementation.
-
-\section{Expected Hardware Demonstration}
+\subsection{Hardware Demonstration}
 A hardware demonstration can use an SDR transmitter and receiver with a
 known pilot sequence and a controlled modulation schedule. The first
 demonstration should use a cable or attenuated connection to avoid
@@ -1438,92 +1494,6 @@ Throughput & Successful information bits per transmitted symbol.\\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\chapter{Project Workflow Summary}
-
-\section{Phase-II Workflow}
-The Phase-II workflow consists of constellation construction, information-bit
-generation, channel modelling, receiver correction, modulation estimation,
-adaptive demodulation, metric calculation, and result plotting. The source
-files supplied with the report follow this same order. The workflow begins
-with a known transmitted frame and ends with a comparison between transmitted
-and recovered bits.
-
-\begin{enumerate}
-\item Generate a binary information frame.
-\item Select BPSK, QPSK, 8-PSK, or 16-QAM and map the bits to symbols.
-\item Apply block-Rayleigh fading, carrier offsets, and AWGN.
-\item Correct the simulated channel and carrier effects.
-\item Estimate the modulation from the corrected constellation.
-\item Select the corresponding demodulator and recover the bits.
-\item Calculate BER, SER, decision accuracy, packet success, and throughput.
-\item Store the numerical result and generate the individual Phase-II plots.
-\end{enumerate}
-
-\section{Experiment Record}
-The final experiment uses a seed of 42, 256 symbols per frame, 200 frames at
-each SNR, and SNR values from $-4$ to $16$ dB in 2 dB steps. The JSON result
-record stores the complete adaptive and fixed-QPSK arrays used by the tables
-and figures. It also stores the modulation list and frame count so that the
-reported curves can be traced to one defined experiment.
-
-\section{Files Supplied with the Report}
-The package contains the report source, SVNIT style file, logo, figures,
-JSON result record, communication module, experiment driver, and tests. The
-main result figures are stored individually rather than as one combined
-panel. This allows each graph to be read clearly in the report and used
-separately in a presentation or review.
-
-\section{Recommended Operating Regions}
-The measured curves suggest three practical operating regions. Below
-approximately 8 dB, the receiver is not dependable for uncoded packet
-delivery because decision accuracy and packet success are low. Between 8
-and 12 dB, the receiver is in a transition region where a confidence
-threshold, retransmission, or robust fallback would be useful. Above 12 dB,
-the modulation decision is stable, although residual bit errors still
-prevent every frame from being correct.
-
-These regions are not universal channel limits. They belong to the selected
-frame length, modulation set, channel model, correction method, and number
-of experiment frames. Their value is that they translate the curves into a
-receiver design decision: the same estimator can be used continuously, but
-its output should be trusted differently depending on the measured signal
-quality.
-
-\section{What the Current Result Demonstrates}
-The result demonstrates that modulation recognition can be connected to an
-adaptive demodulator and evaluated with physical-layer metrics. It also
-demonstrates that the communication result contains more information than
-the decision label. At 10 dB the label is correct for 99.5 percent of the
-frames, yet the bit and packet results still show substantial loss. At
-16 dB, the label is correct for every frame in the experiment, but the
-remaining BER confirms that symbol detection and packet delivery must still
-be measured separately.
-
-\section{Implications for System Design}
-If packet delivery is more important than spectral efficiency, the receiver
-can use the decision margin to avoid high-order formats in the transition
-region. If throughput is the main objective, higher-order formats can be
-allowed when the channel estimate and modulation decision are reliable.
-Forward-error correction and interleaving would change the relationship
-between BER and packet success, but they would not remove the need for
-modulation estimation. The present uncoded result is therefore a useful
-reference before coding is introduced.
-
-\section{Checks on the Main Numerical Claims}
-The main numerical claims can be checked directly from the final SNR table.
-At 16 dB, the BER and SER are below one percent, decision accuracy is
-100 percent, packet success is 75.5 percent, and throughput is 1.888
-bits/symbol. At 10 dB, the decision accuracy is 99.5 percent while BER is
-4.69 percent. At 8 dB, decision accuracy falls to 47 percent and packet
-success is 18 percent. These three points cover the high, transition, and
-low-reliability regions without relying on a single curve.
-
-The fixed-QPSK comparison gives a second check on the adaptive result. At
-16 dB the fixed receiver still has 59.45 percent BER, while the adaptive
-receiver has 0.095 percent BER. Both paths process the same corrected
-frames, so the difference is produced by demodulator selection rather than
-by a different channel sweep.
 
 \renewcommand{\bibname}{References}
 \StartRef
