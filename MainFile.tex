@@ -723,7 +723,56 @@ the modulation decision controls a subsequent physical-layer operation.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.86\linewidth]{artifacts/phase2-system-architecture.png}
+\small
+\fbox{\parbox{0.82\linewidth}{\centering
+\textbf{Transmitter}\\
+Generate random bits and map them to BPSK, QPSK, 8-PSK, or 16-QAM
+}}
+
+\vspace{0.15cm}
+
+{\Large $\Downarrow$}
+
+\vspace{0.15cm}
+
+\fbox{\parbox{0.82\linewidth}{\centering
+\textbf{Channel}\\
+Apply block-Rayleigh fading, AWGN, and carrier phase and frequency offsets
+}}
+
+\vspace{0.15cm}
+
+{\Large $\Downarrow$}
+
+\vspace{0.15cm}
+
+\fbox{\parbox{0.82\linewidth}{\centering
+\textbf{Receiver Front-End}\\
+Synchronize the received frame and equalize the channel
+}}
+
+\vspace{0.15cm}
+
+{\Large $\Downarrow$}
+
+\vspace{0.15cm}
+
+\fbox{\parbox{0.82\linewidth}{\centering
+\textbf{Adaptive Modulation Decision}\\
+Estimate the modulation, select its demodulator, and recover the bits
+}}
+
+\vspace{0.15cm}
+
+{\Large $\Downarrow$}
+
+\vspace{0.15cm}
+
+\fbox{\parbox{0.82\linewidth}{\centering
+\textbf{Evaluation}\\
+Compare recovered and transmitted bits; calculate BER, SER, packet success,
+throughput, and modulation-decision accuracy
+}}
 \caption{End-to-end Phase-II adaptive communication receiver.}
 \label{fig:pipeline}
 \end{figure}
